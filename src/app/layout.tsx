@@ -1,28 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+// import { Inter, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SplashStatic } from "@/components/pwa/splash-static";
 import { SPLASH_BOOTSTRAP_SCRIPT } from "@/components/pwa/splash-bootstrap";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Replaced next/font/google with Google Fonts stylesheet to avoid Turbopack + basePath font resolution issue
+const inter = { variable: "--font-sans", className: "font-sans" };
+const plusJakartaSans = { variable: "--font-display" };
+const geistMono = { variable: "--font-geist-mono" };
 
 export const metadata: Metadata = {
   title: "Nexus AI | Relationship Intelligence Platform",
