@@ -283,10 +283,11 @@ export function installStaticApiInterceptor(): void {
     const urlStr = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     try {
       const parsed = new URL(urlStr, window.location.origin);
-      if (parsed.origin === window.location.origin && parsed.pathname.startsWith("/api/")) {
+      const normalizedPath = parsed.pathname.replace(/^\/Nexus-AI(?=\/api\/)/, "");
+      if (parsed.origin === window.location.origin && normalizedPath.startsWith("/api/")) {
         const method = (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
         const bodyText = typeof init?.body === "string" ? init.body : null;
-        return await handleStaticApiRequest(parsed.pathname, method, bodyText, parsed.searchParams);
+        return await handleStaticApiRequest(normalizedPath, method, bodyText, parsed.searchParams);
       }
     } catch {
       // fall through to original fetch

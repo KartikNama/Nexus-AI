@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: process.env.GITHUB_ACTIONS ? "/Nexus-AI" : "",
   trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
