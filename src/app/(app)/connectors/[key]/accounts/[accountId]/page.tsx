@@ -8,3 +8,7 @@ export default async function ConnectorAccountPage({
   const { key, accountId } = await params;
   return <ConnectorDetailView connectorKey={key} accountId={accountId} />;
 }
+
+export function generateStaticParams() {
+  return [{ key: "demo", accountId: "demo" }];
+}

@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { PwaIconImage } from "@/lib/pwa-icon-image";
 
-export const runtime = "edge";
+// export const runtime = "edge";
+export const dynamic = "force-static";
 
 export async function GET() {
   return new ImageResponse(<PwaIconImage size={512} />, {

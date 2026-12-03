@@ -12,6 +12,7 @@ import { Toaster } from "sonner";
 import { CompactModeSync } from "@/components/layout/compact-mode-sync";
 import { AppSplash } from "@/components/pwa/app-splash";
 import { PwaRegister } from "@/components/pwa/pwa-register";
+import { installStaticApiInterceptor } from "@/lib/static-api-client";
 
 type Theme = "light" | "dark" | "system";
 
@@ -85,6 +86,10 @@ export function useTheme() {
 }
 
 export function Providers({ children }: { children: ReactNode }) {
+  if (typeof window !== "undefined") {
+    installStaticApiInterceptor();
+  }
+
   const [queryClient] = useState(
     () =>
       new QueryClient({

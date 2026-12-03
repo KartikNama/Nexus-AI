@@ -1,5 +1,9 @@
-import { PlaybookShell } from "@/components/playbooks/playbook-shell";
+import type { ReactNode } from "react";
 
-export default function PlaybookLayout({ children }: { children: React.ReactNode }) {
-  return <PlaybookShell>{children}</PlaybookShell>;
+export function generateStaticParams() {
+  return [{ id: "demo" }];
+}
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <>{children}</>;
 }

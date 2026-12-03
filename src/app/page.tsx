@@ -49,7 +49,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button size="lg" asChild className="h-12 rounded-lg px-8 text-base shadow-sm">
-                <Link href="/signup">
+                <Link href="/dashboard">
                   Get started free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>

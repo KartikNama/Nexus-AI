@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -8,11 +10,13 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "recharts", "@xyflow/react"],
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "**.supabase.co" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
   },
+  /* Static export (GitHub Pages) does not support rewrites() or headers()
   async rewrites() {
     return [
       {
@@ -90,6 +94,7 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: "public, s-maxage=300, stale-while-revalidate=600" }],
     },
   ],
+  */
 };
 
 export default nextConfig;

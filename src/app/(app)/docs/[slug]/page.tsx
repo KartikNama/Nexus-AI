@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { DocsArticle } from "@/components/docs/docs-article";
 import { DOC_PAGES, getDocPage } from "@/lib/docs/catalog";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function DocsSlugPage({
   params,
@@ -16,4 +16,8 @@ export default async function DocsSlugPage({
   if (!page) notFound();
 
   return <DocsArticle page={page} />;
+}
+
+export function generateStaticParams() {
+  return [{ slug: "demo" }];
 }

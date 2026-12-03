@@ -8,3 +8,7 @@ export default async function ContactDetailPage({
   const { id } = await params;
   return <ContactDetailView contactId={id} />;
 }
+
+export function generateStaticParams() {
+  return [{ id: "demo" }];
+}

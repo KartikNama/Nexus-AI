@@ -8,3 +8,7 @@ export default async function ConnectorDetailPage({
   const { key } = await params;
   return <ConnectorDetailView connectorKey={key} />;
 }
+
+export function generateStaticParams() {
+  return [{ key: "demo" }];
+}

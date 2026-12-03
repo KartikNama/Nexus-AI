@@ -47,11 +47,13 @@ export function PublicNav() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Login disabled for direct guest access without auth
             <Button variant="ghost" size="sm" asChild className="hidden text-muted-foreground sm:inline-flex">
               <Link href="/login">Log in</Link>
             </Button>
+            */}
             <Button size="sm" asChild className="hidden rounded-lg px-4 sm:inline-flex">
-              <Link href="/signup">Get started</Link>
+              <Link href="/dashboard">Get started</Link>
             </Button>
 
             <Button
@@ -97,13 +99,15 @@ export function PublicNav() {
             </nav>
 
             <div className="flex flex-col gap-2 border-t border-border p-4">
+              {/* Login disabled for direct guest access without auth
               <Button variant="outline" asChild className="h-11 rounded-xl">
                 <Link href="/login" onClick={() => setMenuOpen(false)}>
                   Log in
                 </Link>
               </Button>
+              */}
               <Button asChild className="h-11 rounded-xl">
-                <Link href="/signup" onClick={() => setMenuOpen(false)}>
+                <Link href="/dashboard" onClick={() => setMenuOpen(false)}>
                   Get started
                 </Link>
               </Button>

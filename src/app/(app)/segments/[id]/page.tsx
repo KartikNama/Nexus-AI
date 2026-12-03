@@ -8,3 +8,7 @@ export default async function SegmentDetailPage({
   const { id } = await params;
   return <SegmentDetailView segmentId={id} />;
 }
+
+export function generateStaticParams() {
+  return [{ id: "demo" }];
+}
