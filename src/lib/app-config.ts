@@ -1,6 +1,7 @@
-/** Shared runtime flags for demo vs live Supabase. */
+/** Shared runtime flags — always runs in static guest/cookie mode (no env or database required). */
 
 export function isDemoMode(): boolean {
+  /* Env / Supabase checks commented out so app works for everyone without DB or env setup:
   if (process.env.NEXT_PUBLIC_DEMO_MODE === "false") return false;
   if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") return true;
 
@@ -12,19 +13,25 @@ export function isDemoMode(): boolean {
   if (anonKey === "your-anon-key" || anonKey.startsWith("your-")) return true;
 
   return false;
+  */
+  return true;
 }
 
-/** True when API routes should use in-memory demo data instead of the database. */
+/** True when routes should use cookie/in-memory demo data instead of a database. */
 export function isDataDemoMode(): boolean {
+  /*
   if (isDemoMode()) return true;
 
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceKey || serviceKey === "your-service-role-key") return true;
 
   return false;
+  */
+  return true;
 }
 
 export function isSupabaseAuthConfigured(): boolean {
+  /*
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -35,4 +42,6 @@ export function isSupabaseAuthConfigured(): boolean {
     anonKey !== "your-anon-key" &&
     !anonKey.startsWith("your-")
   );
+  */
+  return false;
 }

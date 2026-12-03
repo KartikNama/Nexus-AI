@@ -36,9 +36,9 @@ import { UserAvatar } from "@/components/media/user-avatar";
 import { useWorkspaces } from "@/hooks/use-workspaces";
 import { useIsClient } from "@/hooks/use-is-client";
 import { useMobileApp } from "@/hooks/use-mobile-app";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
-import { assertImageFile, uploadPublicImage } from "@/lib/storage/media-upload";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
+import { assertImageFile } from "@/lib/storage/media-upload";
 import {
   MobileEmpty,
   MobileFab,
@@ -117,13 +117,15 @@ export default function GroupDetailPage() {
     if (!groupId) return;
     setLogoUploading(true);
     try {
-      let logoUrl: string;
+      const logoUrl = URL.createObjectURL(file);
+      /* Supabase storage upload commented out — static guest/cookie mode
       if (isDemoMode()) {
         logoUrl = URL.createObjectURL(file);
       } else {
         const supabase = createClient();
         logoUrl = await uploadPublicImage(supabase, "workspace-logos", groupId, file);
       }
+      */
       const res = await fetch(`/api/workspaces/${groupId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },

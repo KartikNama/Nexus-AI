@@ -17,8 +17,8 @@ import {
   chatMessageBodyOrAttachmentFallback,
   resolveChatAttachmentMime,
 } from "@/lib/chat/attachments";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
 import { cn, formatMessageTimestamp } from "@/lib/utils";
 import { useMobileApp } from "@/hooks/use-mobile-app";
 import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
@@ -231,6 +231,7 @@ export function ProspectChat({ runId, prospectId, enabled = true }: ProspectChat
     staleTime: 15_000,
   });
 
+  /* Supabase realtime subscription commented out — static cookie/demo mode
   const threadId = data?.thread_id ?? null;
 
   useEffect(() => {
@@ -327,6 +328,7 @@ export function ProspectChat({ runId, prospectId, enabled = true }: ProspectChat
       }
     };
   }, [threadId, data?.chat_enabled, queryClient, runId, prospectId]);
+  */
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });

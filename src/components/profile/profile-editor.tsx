@@ -4,9 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Loader2, Pencil } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
-import { assertImageFile, uploadPublicImage } from "@/lib/storage/media-upload";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
+import { assertImageFile } from "@/lib/storage/media-upload";
 import type { Profile } from "@/types";
 import { UserAvatar } from "@/components/media/user-avatar";
 import { AvatarCropDialog } from "@/components/media/avatar-crop-dialog";
@@ -166,12 +166,10 @@ export function ProfileEditor({ profile, compact }: ProfileEditorProps) {
   const handleCropped = async (file: File) => {
     setUploading(true);
     try {
-      if (isDemoMode()) {
-        const demoUrl = URL.createObjectURL(file);
-        setAvatarUrl(demoUrl);
-        await persist({ avatar_url: demoUrl });
-        return;
-      }
+      const demoUrl = URL.createObjectURL(file);
+      setAvatarUrl(demoUrl);
+      await persist({ avatar_url: demoUrl });
+      /* Supabase storage upload commented out — static guest/cookie mode
       const supabase = createClient();
       const {
         data: { user },
@@ -180,6 +178,7 @@ export function ProfileEditor({ profile, compact }: ProfileEditorProps) {
       const url = await uploadPublicImage(supabase, "avatars", user.id, file);
       setAvatarUrl(url);
       await persist({ avatar_url: url });
+      */
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Upload failed");
       throw error;

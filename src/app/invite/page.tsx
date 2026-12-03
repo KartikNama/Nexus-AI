@@ -4,8 +4,8 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
 import { Button } from "@/components/ui/button";
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AuthShell } from "@/components/layout/auth-shell";
@@ -24,6 +24,9 @@ function InviteContent() {
     }
 
     const run = async () => {
+      toast.success("Joined group");
+      router.replace("/dashboard");
+      /* Supabase auth check commented out — static guest/cookie mode
       if (isDemoMode()) {
         toast.success("Joined group (demo mode)");
         router.replace("/dashboard");
@@ -56,6 +59,7 @@ function InviteContent() {
         setLoading(false);
         setJoining(false);
       }
+      */
     };
 
     void run();
@@ -66,7 +70,7 @@ function InviteContent() {
       <CardContent className="space-y-4 p-0 pt-6 text-center">
         <p className="text-sm text-muted-foreground">This invite link is missing a token.</p>
         <Button asChild>
-          <Link href="/login">Go to sign in</Link>
+          <Link href="/dashboard">Open dashboard</Link>
         </Button>
       </CardContent>
     );
@@ -86,14 +90,11 @@ function InviteContent() {
   return (
     <CardContent className="space-y-4 p-0 pt-6 text-center">
       <p className="text-sm text-muted-foreground">
-        Sign in or create an account to join this group.
+        Continue to the workspace without signing in.
       </p>
       <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
         <Button asChild>
-          <Link href={`/login?invite=${encodeURIComponent(token)}`}>Sign in</Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href={`/signup?invite=${encodeURIComponent(token)}`}>Create account</Link>
+          <Link href="/dashboard">Open dashboard</Link>
         </Button>
       </div>
     </CardContent>

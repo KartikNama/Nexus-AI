@@ -5,8 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useTheme } from "@/components/theme-provider";
 import { useUIStore } from "@/stores";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
 import type { Profile } from "@/types";
 import { DesktopOnly, MobileSegmented } from "@/components/mobile/primitives";
 import { useMobileApp } from "@/hooks/use-mobile-app";
@@ -58,6 +58,7 @@ export default function SettingsPage() {
       const res = await fetch("/api/profile");
       if (res.ok) return res.json() as Promise<Profile>;
 
+      /* Supabase fallback commented out — static guest/cookie mode uses /api/profile
       if (!isDemoMode()) {
         const supabase = createClient();
         const {
@@ -86,6 +87,7 @@ export default function SettingsPage() {
           } satisfies Profile;
         }
       }
+      */
 
       if (res.status === 401) return null;
       throw new Error("Failed to load profile");

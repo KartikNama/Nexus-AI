@@ -67,7 +67,7 @@ import {
 } from "@/lib/data/platform-prospects";
 import { resolveApolloConnectorAccount, withApolloAccount } from "@/lib/integrations/apollo/client";
 import { searchApolloPeople } from "@/lib/integrations/apollo/people-search";
-import { POST } from "@/app/api/search/route";
+import { POST } from "@/app/_api_disabled/search/route";
 
 describe("POST /api/search", () => {
   beforeEach(() => {

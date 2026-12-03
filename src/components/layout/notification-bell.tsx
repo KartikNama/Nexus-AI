@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell } from "lucide-react";
-import { isDemoMode } from "@/lib/app-config";
+// import { isDemoMode } from "@/lib/app-config";
 import { useIsClient } from "@/hooks/use-is-client";
-import { createClient } from "@/lib/supabase/client";
+// import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -30,6 +30,7 @@ export function NotificationBell() {
     staleTime: 30_000,
   });
 
+  /* Supabase realtime notifications commented out — no DB connection required
   useEffect(() => {
     if (!mounted || isDemoMode()) return;
 
@@ -75,6 +76,7 @@ export function NotificationBell() {
       }
     };
   }, [mounted, queryClient]);
+  */
 
   const unread = notificationData?.unread ?? 0;
   const notifications = (notificationData?.notifications ?? []) as Notification[];

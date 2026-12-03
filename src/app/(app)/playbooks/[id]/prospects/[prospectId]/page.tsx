@@ -56,7 +56,6 @@ export default function ProspectDetailPage() {
   const calendlyUrl =
     playbook?.calendly_url ??
     (typeof playbook?.settings?.calendly_url === "string" ? playbook.settings.calendly_url : null) ??
-    process.env.NEXT_PUBLIC_CALENDLY_URL ??
     null;
 
   const markBooked = async () => {

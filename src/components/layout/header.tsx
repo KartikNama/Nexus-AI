@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronLeft, Command, LogOut, Moon, Sun, User } from "lucide-react";
+import { ChevronLeft, Command, Moon, Sun, User } from "lucide-react";
 import { useUIStore } from "@/stores";
 import { useTheme } from "@/components/theme-provider";
-import { createClient } from "@/lib/supabase/client";
-import { isDemoMode } from "@/lib/demo-data";
+// import { createClient } from "@/lib/supabase/client";
+// import { isDemoMode } from "@/lib/demo-data";
 import { getPageTitle } from "@/lib/nav-items";
 import { getMobileBackLink } from "@/lib/mobile-nav";
 import { BrandLogo } from "@/components/brand-logo";
@@ -37,6 +37,7 @@ export function Header({ title, userName = "Alex Morgan", userAvatar, immersiveM
   const pageTitle = mobileHeaderTitle ?? title ?? getPageTitle(pathname);
   const backLink = getMobileBackLink(pathname);
 
+  /* Logout disabled — no login/signup required
   const handleLogout = async () => {
     if (!isDemoMode()) {
       const supabase = createClient();
@@ -44,6 +45,7 @@ export function Header({ title, userName = "Alex Morgan", userAvatar, immersiveM
     }
     router.push("/login");
   };
+  */
 
   return (
     <header
@@ -139,11 +141,13 @@ export function Header({ title, userName = "Alex Morgan", userAvatar, immersiveM
                 )}
                 {resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
               </DropdownMenuItem>
+              {/* Logout disabled — no login/signup required
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Log out
               </DropdownMenuItem>
+              */}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
