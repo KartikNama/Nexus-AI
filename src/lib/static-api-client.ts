@@ -58,13 +58,16 @@ function getGuestProfile(): Profile {
     email: "guest@nexus-ai.demo",
     name: "Guest Explorer",
     avatar_url: null,
-    role: "admin",
     company: "Nexus AI",
     title: "Founder",
     bio: "Exploring Nexus AI without login",
+    linkedin_url: null,
+    location: null,
+    website_url: null,
+    is_admin: true,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-  } as Profile;
+  };
   setBrowserCookie("guest_profile", JSON.stringify(defaultProfile));
   return defaultProfile;
 }
@@ -186,7 +189,7 @@ async function handleStaticApiRequest(
     return jsonResponse({
       stats: {
         totalContacts: contacts.length,
-        strongConnections: contacts.filter((c) => (c.relationship_strength ?? 0) >= 70).length,
+        strongConnections: contacts.filter((c) => ((c as unknown as Record<string, number>).strength_score ?? 50) >= 70).length,
         pendingIntros: intros.filter((i) => i.status === "requested").length,
         completedIntros: intros.filter((i) => i.status === "completed").length,
       },
@@ -238,7 +241,7 @@ async function handleStaticApiRequest(
       name: c.full_name,
       company: c.company_name,
       title: c.title,
-      strength: c.relationship_strength ?? 50,
+      strength: (c as unknown as Record<string, number>).strength_score ?? 50,
     }));
     return jsonResponse({ nodes, links: [] });
   }
